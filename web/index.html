@@ -18,7 +18,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="RESOLVA — Social Media Boosting & Exam E-Pins Platform for Instagram, TikTok, YouTube, X, Facebook, WhatsApp, and WAEC/NECO/NABTEB E-Pins.">
+  <meta name="description" content="RESOLVA — Everyday Solutions. One Platform. Access digital services, educational products and everyday solutions.">
   <meta name="theme-color" content="#0C4CB0">
 
   <!-- iOS meta tags & icons -->
@@ -43,7 +43,11 @@
             if (onError) onError('Paystack SDK could not be loaded. Please check your internet connection.');
             return;
           }
-          var channels = channelsCsv ? channelsCsv.split(',').filter(Boolean) : ['card', 'bank', 'ussd', 'qr', 'mobile_money', 'bank_transfer'];
+          var defaultChannels = ['card', 'bank', 'ussd', 'qr', 'mobile_money', 'bank_transfer'];
+          var channels = (channelsCsv && channelsCsv !== 'all')
+            ? channelsCsv.split(',').map(function(c) { return c.trim(); }).filter(Boolean)
+            : defaultChannels;
+          if (channels.length === 0) channels = defaultChannels;
           var handler = PaystackPop.setup({
             key: publicKey,
             email: email,

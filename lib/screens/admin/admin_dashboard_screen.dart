@@ -179,7 +179,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
-                                      'ADMIN CONTROL CENTER',
+                                      'ADMIN',
                                       style: GoogleFonts.montserrat(
                                         fontSize: 9.5,
                                         fontWeight: FontWeight.w800,
@@ -220,7 +220,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 fit: BoxFit.scaleDown,
                                 alignment: Alignment.centerLeft,
                                 child: Text(
-                                  'RESOLVA Platform Administration',
+                                  'Admin Dashboard',
                                   style: GoogleFonts.montserrat(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
@@ -230,7 +230,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Manage users, pricing, admin team, sessions, and orders.',
+                                'Users, pricing, admins & orders.',
                                 style: GoogleFonts.montserrat(
                                   fontSize: 12,
                                   color: AppColors.textSecondaryDark,
@@ -251,7 +251,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           child: ElevatedButton.icon(
                             onPressed: () => _showInviteAdminDialog(context),
                             icon: const Icon(Icons.security_rounded, size: 18),
-                            label: const Text('Add Administrator'),
+                            label: const Text('Add Admin'),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.accentGold,
                               foregroundColor: AppColors.primaryNavy,
@@ -354,7 +354,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                       child: Text(
-                                        'ADMIN CONTROL CENTER',
+                                        'ADMIN',
                                         style: GoogleFonts.montserrat(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w800,
@@ -393,7 +393,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
-                                  'RESOLVA Platform Administration',
+                                  'Admin Dashboard',
                                   style: GoogleFonts.montserrat(
                                     fontSize: 26,
                                     fontWeight: FontWeight.w800,
@@ -402,7 +402,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Manage users, pricing, admin team, sessions, and orders.',
+                                  'Users, pricing, admins & orders.',
                                   style: GoogleFonts.montserrat(
                                     fontSize: 13,
                                     color: AppColors.textSecondaryDark,
@@ -421,7 +421,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         OutlinedButton.icon(
                           onPressed: () => _showGatewaySecretsDialog(context),
                           icon: const Icon(Icons.vpn_key_rounded, size: 17),
-                          label: const Text('API Secrets Vault'),
+                          label: const Text('API Keys'),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.white,
                             side: BorderSide(
@@ -440,7 +440,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         ElevatedButton.icon(
                           onPressed: () => _showInviteAdminDialog(context),
                           icon: const Icon(Icons.security_rounded, size: 17),
-                          label: const Text('Add Administrator'),
+                          label: const Text('Add Admin'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.accentGold,
                             foregroundColor: AppColors.primaryNavy,
@@ -457,7 +457,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         ElevatedButton.icon(
                           onPressed: () => _showAddUserDialog(context),
                           icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
-                          label: const Text('Add New User'),
+                          label: const Text('Add User'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.white,
                             foregroundColor: AppColors.brandBlue,
@@ -530,7 +530,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     final navItems = [
       {
         'icon': Icons.analytics_rounded,
-        'label': 'Overview & Analytics',
+        'label': 'Overview',
         'idx': 0,
       },
       {
@@ -540,22 +540,22 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       },
       {
         'icon': Icons.tune_rounded,
-        'label': 'Service Pricing',
+        'label': 'Pricing',
         'idx': 2,
       },
       {
         'icon': Icons.shield_rounded,
-        'label': 'Admin Team',
+        'label': 'Admins',
         'idx': 3,
       },
       {
         'icon': Icons.history_edu_rounded,
-        'label': 'Activity & Sessions',
+        'label': 'Activity',
         'idx': 4,
       },
       {
         'icon': Icons.shopping_bag_rounded,
-        'label': 'Orders & Purchases',
+        'label': 'Orders',
         'idx': 5,
       },
     ];
@@ -702,7 +702,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 childAspectRatio: aspectRatio,
                 children: [
                   _buildKpiCard(
-                    label: 'Total Registered Users',
+                    label: 'Total Users',
                     value: '${controller.totalUsersCount}',
                     sublabel: '${controller.activeUsersCount} Active • ${controller.suspendedUsersCount} Suspended',
                     icon: Icons.people_alt_rounded,
@@ -710,15 +710,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     isSmall: isSmall,
                   ),
                   _buildKpiCard(
-                    label: 'Active Sessions Now',
-                    value: '${controller.onlineUsersCount} Online',
-                    sublabel: '${controller.totalLoginsToday} logins • ${controller.totalLogoutsToday} logouts',
+                    label: 'Online Now',
+                    value: '${controller.onlineUsersCount}',
+                    sublabel: '${controller.totalLoginsToday} logins today',
                     icon: Icons.wifi_tethering_rounded,
                     color: AppColors.emeraldGreen,
                     isSmall: isSmall,
                   ),
                   _buildKpiCard(
-                    label: 'Total Platform Revenue',
+                    label: 'Total Revenue',
                     value: '₦${_currencyFormat.format(totalRev)}',
                     sublabel: 'Avg ₦${_currencyFormat.format(controller.averageRevenuePerUser)} / user',
                     icon: Icons.payments_rounded,
@@ -726,9 +726,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     isSmall: isSmall,
                   ),
                   _buildKpiCard(
-                    label: 'Completed Purchases',
+                    label: 'Orders',
                     value: '${controller.totalOrdersCount}',
-                    sublabel: 'E-Pins & Social Orders',
+                    sublabel: 'E-Pins & Social',
                     icon: Icons.shopping_bag_rounded,
                     color: AppColors.primaryNavy,
                     isSmall: isSmall,
@@ -902,7 +902,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             runSpacing: 4,
             children: [
               Text(
-                'Service Revenue Analytics',
+                'Revenue by Service',
                 style: GoogleFonts.montserrat(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
@@ -916,7 +916,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  'Live Metrics',
+                  'Live',
                   style: GoogleFonts.montserrat(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -926,16 +926,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            'Distribution of customer purchases across RESOLVA product lines',
-            style: GoogleFonts.montserrat(fontSize: 12, color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
 
           // Exam E-Pins bar
           _buildAnalyticsBarRow(
-            title: 'Examination E-Pins (WAEC, NECO, NABTEB)',
+            title: 'Exam E-Pins',
             amount: '₦${_currencyFormat.format(examRev)}',
             percent: examShare,
             color: AppColors.brandBlue,
@@ -944,7 +939,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
           // Social Media bar
           _buildAnalyticsBarRow(
-            title: 'Social Media Growth (IG, TikTok, YouTube, X)',
+            title: 'Social Media Boosting',
             amount: '₦${_currencyFormat.format(socialRev)}',
             percent: socialShare,
             color: AppColors.emeraldGreen,
@@ -953,8 +948,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
           // CAC Waitlist bar
           _buildAnalyticsBarRow(
-            title: 'CAC Business Registration (Pre-Launch Waitlist)',
-            amount: 'Waitlist Active',
+            title: 'CAC Registration',
+            amount: 'Waitlist',
             percent: 0.18,
             color: AppColors.accentGold,
           ),
@@ -1024,45 +1019,40 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'User Security & Session Status',
+            'User Status',
             style: GoogleFonts.montserrat(
               fontSize: 16,
               fontWeight: FontWeight.w800,
               color: AppColors.primaryNavy,
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            'Real-time account compliance and session states',
-            style: GoogleFonts.montserrat(fontSize: 12, color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           _buildStatRow(
             icon: Icons.circle,
             iconColor: AppColors.emeraldGreen,
-            label: 'Currently Logged In (Online)',
-            value: '${controller.onlineUsersCount} Users',
+            label: 'Online',
+            value: '${controller.onlineUsersCount}',
           ),
           const Divider(height: 22),
           _buildStatRow(
             icon: Icons.verified_user_rounded,
             iconColor: AppColors.brandBlue,
-            label: 'Active & PIN Configured',
-            value: '${controller.activeUsersCount} Users',
+            label: 'Active',
+            value: '${controller.activeUsersCount}',
           ),
           const Divider(height: 22),
           _buildStatRow(
             icon: Icons.pending_actions_rounded,
             iconColor: AppColors.warning,
-            label: 'Pending PIN / Onboarding',
-            value: '${controller.pendingUsersCount} Users',
+            label: 'Pending',
+            value: '${controller.pendingUsersCount}',
           ),
           const Divider(height: 22),
           _buildStatRow(
             icon: Icons.block_rounded,
             iconColor: AppColors.error,
-            label: 'Suspended Accounts',
-            value: '${controller.suspendedUsersCount} Users',
+            label: 'Suspended',
+            value: '${controller.suspendedUsersCount}',
           ),
         ],
       ),
@@ -1111,7 +1101,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       children: [
         if (isMobile) ...[
           Text(
-            'User Directory & Account Control',
+            'Users',
             style: GoogleFonts.montserrat(
               fontSize: 20,
               fontWeight: FontWeight.w800,
@@ -1120,7 +1110,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Add or remove users, inspect user information, login/logout timestamps, and last purchase.',
+            'Manage users, sessions, and orders.',
             style: GoogleFonts.montserrat(
               fontSize: 12.5,
               color: AppColors.textSecondary,
@@ -1170,7 +1160,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'User Directory & Account Control',
+                      'Users',
                       style: GoogleFonts.montserrat(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -1179,7 +1169,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Add or remove users & admins, inspect user information, login/logout timestamps, and last purchase.',
+                      'Manage accounts, sessions, and recent orders.',
                       style: GoogleFonts.montserrat(
                         fontSize: 13,
                         color: AppColors.textSecondary,
@@ -1754,7 +1744,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'User Activity & Login/Logout Session Logs',
+          'Activity Log',
           style: GoogleFonts.montserrat(
             fontSize: 22,
             fontWeight: FontWeight.w800,
@@ -1763,7 +1753,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Real-time audit trail showing when users log in, log out, verify PINs, and complete purchases.',
+          'Recent logins, logouts, and orders.',
           style: GoogleFonts.montserrat(fontSize: 13, color: AppColors.textSecondary),
         ),
         const SizedBox(height: 20),
@@ -2020,7 +2010,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Last Purchase by User',
+            'Recent Orders',
             style: GoogleFonts.montserrat(
               fontSize: 22,
               fontWeight: FontWeight.w800,
@@ -2029,7 +2019,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Track the most recent examination e-pin or social media order placed by each customer.',
+            'Latest order per user.',
             style: GoogleFonts.montserrat(
               fontSize: 13,
               color: AppColors.textSecondary,
@@ -2795,7 +2785,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Live Service Pricing & Margins Engine',
+                        'Service Pricing',
                         style: GoogleFonts.montserrat(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
@@ -2804,7 +2794,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Adjust prices globally by percentage (%) or fixed Naira (+₦), apply regional rates, or set custom overrides for individual services. Every change broadcasts live to all customer accounts immediately.',
+                        'Set global markups or custom prices. Changes apply live.',
                         style: GoogleFonts.montserrat(
                           fontSize: 12.5,
                           color: AppColors.textSecondary,
@@ -2884,7 +2874,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Select whether Social Media Boosting services are marked up by a percentage (%) or fixed amount (₦).',
+            'Set global markup by percentage (%) or fixed amount (₦).',
             style: GoogleFonts.montserrat(
               fontSize: 12,
               color: AppColors.textSecondary,
@@ -3015,7 +3005,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Optionally add specific margin percentages to Nigeria, Ghana, or Global services.',
+            'Extra margin by region.',
             style: GoogleFonts.montserrat(
               fontSize: 12,
               color: AppColors.textSecondary,
@@ -3179,7 +3169,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Live customer prices for examination result checker PINs. Set global margin or individual price overrides per board.',
+            'Edit customer prices for WAEC, NECO & NABTEB PINs.',
             style: GoogleFonts.montserrat(
               fontSize: 12,
               color: AppColors.textSecondary,
@@ -3332,7 +3322,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Override the price of any individual service. Set an exact price (=₦), percentage (+%), or fixed markup (+₦).',
+            'Set custom prices for individual services.',
             style: GoogleFonts.montserrat(
               fontSize: 12,
               color: AppColors.textSecondary,
@@ -3521,7 +3511,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Administrative Access & Governance',
+                        'Admin Team',
                         style: GoogleFonts.montserrat(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
@@ -3530,7 +3520,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Administrators have full administrative authority over the RESOLVA system: viewing registered users, inspecting session activity, managing platform pricing, and overseeing order fulfillment.',
+                        'Admins can manage users, pricing, and orders.',
                         style: GoogleFonts.montserrat(
                           fontSize: 12.5,
                           color: AppColors.textSecondary,
@@ -3773,7 +3763,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Grant administrator privileges to an email. They will oversee the system, manage pricing, view registered users, and inspect session logs.',
+                    'Grant admin access to manage users, pricing, and orders.',
                     style: GoogleFonts.montserrat(
                       fontSize: 12.5,
                       color: AppColors.textSecondary,
@@ -3907,7 +3897,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Keys are stored securely on the backend server and never exposed to customers.',
+                  'Stored securely on the backend.',
                   style: GoogleFonts.montserrat(
                     fontSize: 12.5,
                     color: AppColors.textSecondary,

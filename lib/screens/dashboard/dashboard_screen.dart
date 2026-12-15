@@ -2141,12 +2141,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _showFundWalletDialog(BuildContext context) {
     final amountController = TextEditingController(text: '5000');
     final verifyRefController = TextEditingController();
-    String selectedMethod = 'All Channels';
+    const String selectedMethod = 'All Channels';
     bool showVerifyRef = false;
     bool processing = false;
     String modalError = '';
     final presets = [1000, 2500, 5000, 10000, 25000, 50000];
-    final channels = ['All Channels', 'Bank Transfer', 'Debit Card', 'USSD'];
 
     showDialog(
       context: context,
@@ -2282,43 +2281,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       hintText: 'Enter amount in Naira (min ₦100)',
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Paystack Payment Channel',
-                    style: GoogleFonts.montserrat(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textSecondary,
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: AppColors.emeraldGreen.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.emeraldGreen.withValues(alpha: 0.2),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: channels.map((m) {
-                      final active = selectedMethod == m;
-                      return ChoiceChip(
-                        label: Text(m),
-                        selected: active,
-                        onSelected: processing
-                            ? null
-                            : (_) => setModalState(() {
-                                  selectedMethod = m;
-                                  modalError = '';
-                                }),
-                        selectedColor: AppColors.emeraldGreen.withValues(alpha: 0.14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(999),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.account_balance_rounded,
+                          size: 16,
+                          color: AppColors.emeraldGreen,
                         ),
-                        labelStyle: GoogleFonts.montserrat(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: active
-                              ? AppColors.emeraldGreen
-                              : AppColors.primaryNavy,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Bank Transfer, Card, Bank & USSD available in Paystack checkout.',
+                            style: GoogleFonts.montserrat(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primaryNavy,
+                            ),
+                          ),
                         ),
-                      );
-                    }).toList(),
+                      ],
+                    ),
                   ),
                   if (modalError.isNotEmpty) ...[
                     const SizedBox(height: 14),

@@ -1156,7 +1156,7 @@ Future<void> _showExamQuickFundModal(
                             });
                             final res = await dashCtrl.fundWalletWithPaystack(
                               amount: amt,
-                              selectedMethod: 'Debit Card',
+                              selectedMethod: 'All Channels',
                             );
                             if (!ctx.mounted) return;
                             setModalState(() => processing = false);

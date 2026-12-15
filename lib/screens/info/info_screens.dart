@@ -75,7 +75,7 @@ class AboutScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                'Powering Digital Services & Enterprise in Nigeria',
+                'Everyday Solutions. One Platform.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.montserrat(
                   fontSize: isMobile ? 30 : 44,
@@ -86,7 +86,7 @@ class AboutScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'RESOLVA is a premier digital utility platform built to eliminate the stress of acquiring essential credentials, scaling digital visibility, and legitimizing Nigerian businesses.',
+                'Access digital services, educational products, and everyday solutions in one place.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.montserrat(
                   fontSize: 16,
@@ -127,7 +127,7 @@ class AboutScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Democratizing access to essential digital solutions with transparency & speed',
+                          'Simple, fast, and reliable digital services',
                           style: GoogleFonts.montserrat(
                             fontSize: isMobile ? 24 : 32,
                             fontWeight: FontWeight.w800,
@@ -137,7 +137,7 @@ class AboutScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 20),
                         Text(
-                          'From content creators, influencers, and businesses scaling their reach across Instagram, TikTok, YouTube, X, Facebook & WhatsApp, to students purchasing instant WAEC, NECO, NABTEB, and JAMB Exam E-Pins, RESOLVA is your dependable digital services platform.',
+                          'From social media growth across major platforms to instant WAEC, NECO, NABTEB, and JAMB Exam E-Pins, RESOLVA helps you get things done the easier way.',
                           style: GoogleFonts.montserrat(
                             fontSize: 15,
                             color: AppColors.textSecondary,
@@ -194,18 +194,18 @@ class AboutScreen extends StatelessWidget {
     final pillars = [
       {
         'icon': Icons.bolt_rounded,
-        'title': 'Instant Automated Delivery',
-        'desc': 'Zero human delays. Examination tokens and social campaigns are triggered immediately upon payment confirmation.',
+        'title': 'Instant Delivery',
+        'desc': 'Orders and e-pins process automatically right after payment.',
       },
       {
         'icon': Icons.verified_user_rounded,
-        'title': '100% Genuine Credentials',
-        'desc': 'All e-pins are directly sourced through verified examination board conduits, guaranteeing valid checker pins.',
+        'title': 'Genuine Credentials',
+        'desc': 'Official result checker PINs from verified channels.',
       },
       {
         'icon': Icons.support_agent_rounded,
-        'title': 'Human 24/7 Support',
-        'desc': 'Our customer care agents in Lagos and Abuja are available around the clock via live WhatsApp and email.',
+        'title': 'Dedicated Support',
+        'desc': 'Reach our team anytime at support@resolva.com.ng.',
       },
     ];
 
@@ -484,7 +484,7 @@ class _ContactScreenState extends State<ContactScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Reach out to our support team for any inquiries, bulk purchases, or order assistance. Average response time is under 15 minutes.',
+                'Reach out to us for order support or inquiries.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.montserrat(
                   fontSize: 15,
@@ -499,100 +499,65 @@ class _ContactScreenState extends State<ContactScreen> {
   }
 
   Widget _buildContactChannels() {
-    final channels = [
-      {
-        'icon': Icons.chat_bubble_rounded,
-        'title': 'WhatsApp Support',
-        'desc': 'Instant replies & PIN troubleshooting',
-        'val': '+234 812 345 6789',
-        'color': AppColors.emeraldGreen,
-      },
-      {
-        'icon': Icons.email_rounded,
-        'title': 'Email Desk',
-        'desc': 'For official & enterprise inquiries',
-        'val': 'support@resolva.com.ng',
-        'color': AppColors.royalBlue,
-      },
-      {
-        'icon': Icons.phone_rounded,
-        'title': 'Phone Hotline',
-        'desc': 'Mon - Sat (8:00 AM - 9:00 PM)',
-        'val': '+234 700-RESOLVA',
-        'color': AppColors.accentGold,
-      },
-      {
-        'icon': Icons.location_on_rounded,
-        'title': 'Headquarters',
-        'desc': 'Victoria Island, Lagos, Nigeria',
-        'val': 'Plot 12, Adeola Odeku St',
-        'color': AppColors.textPrimary,
-      },
-    ];
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Direct Channels',
+          'Support',
           style: GoogleFonts.montserrat(
             fontSize: 22,
             fontWeight: FontWeight.w800,
             color: AppColors.primaryNavy,
           ),
         ),
-        const SizedBox(height: 20),
-        ...channels.map(
-          (c) => Container(
-            margin: const EdgeInsets.only(bottom: 16),
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.cardBorder),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: (c['color'] as Color).withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(c['icon'] as IconData, color: c['color'] as Color, size: 22),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.cardBorder),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.royalBlue.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        c['title'] as String,
-                        style: GoogleFonts.montserrat(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primaryNavy,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        c['desc'] as String,
-                        style: GoogleFonts.montserrat(fontSize: 12, color: AppColors.textSecondary),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        c['val'] as String,
-                        style: GoogleFonts.montserrat(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.royalBlue,
-                        ),
-                      ),
-                    ],
-                  ),
+                child: const Icon(
+                  Icons.email_rounded,
+                  color: AppColors.royalBlue,
+                  size: 22,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Reach out to us',
+                      style: GoogleFonts.montserrat(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primaryNavy,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'support@resolva.com.ng',
+                      style: GoogleFonts.montserrat(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.royalBlue,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -1025,7 +990,7 @@ class _FaqScreenState extends State<FaqScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Find immediate answers to everything about result tokens, social visibility, payments, and business incorporation.',
+                'Quick answers on services, payments, and orders.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.montserrat(
                   fontSize: 15,

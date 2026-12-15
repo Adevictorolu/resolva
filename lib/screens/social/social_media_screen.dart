@@ -1766,7 +1766,7 @@ Future<void> _showQuickFundWalletModal(
 }) async {
   final amountCtrl =
       TextEditingController(text: suggestedAmount.round().toString());
-  String selectedMethod = 'Debit Card';
+  String selectedMethod = 'All Channels';
   bool processing = false;
   String modalError = '';
   final fmt = NumberFormat('#,##0', 'en_NG');
@@ -1803,7 +1803,7 @@ Future<void> _showQuickFundWalletModal(
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Top up your RESOLVA wallet instantly to purchase Social Media Boosting or Examination E-Pins.',
+                  'Pay via Bank Transfer, Card, Bank, or USSD on Paystack.',
                   style: GoogleFonts.montserrat(
                     fontSize: 12.5,
                     color: AppColors.textSecondary,

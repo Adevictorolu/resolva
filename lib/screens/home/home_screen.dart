@@ -161,7 +161,7 @@ class _HeroSection extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          'Boost Your Social Media.\nAll Digital Services in One Place.',
+          'Everyday Solutions.\nOne Platform.',
           style: GoogleFonts.montserrat(
             fontSize: isMobile ? 36 : 52,
             fontWeight: FontWeight.w800,
@@ -171,9 +171,20 @@ class _HeroSection extends StatelessWidget {
           ),
           textAlign: isMobile ? TextAlign.center : TextAlign.start,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
         Text(
-          'Grow your Instagram, TikTok, YouTube, X, Facebook & WhatsApp accounts with live tracking — plus buy instant WAEC, NECO & NABTEB Exam E-Pins.',
+          'Get things done, the easier way.',
+          style: GoogleFonts.montserrat(
+            fontSize: isMobile ? 19 : 24,
+            fontWeight: FontWeight.w600,
+            color: AppColors.white.withValues(alpha: 0.95),
+            height: 1.3,
+          ),
+          textAlign: isMobile ? TextAlign.center : TextAlign.start,
+        ),
+        const SizedBox(height: 14),
+        Text(
+          'Access digital services, educational products and everyday solutions — all from one convenient platform.',
           style: GoogleFonts.montserrat(
             fontSize: isMobile ? 15 : 17,
             color: AppColors.white.withValues(alpha: 0.8),
@@ -188,14 +199,14 @@ class _HeroSection extends StatelessWidget {
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           children: [
             ElevatedButton(
-              onPressed: () => onNavigate('/social-media'),
+              onPressed: () => HomeScreen.scrollToSection(HomeScreen.servicesKey),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.white,
                 foregroundColor: AppColors.primaryNavy,
                 elevation: 4,
                 shadowColor: Colors.black.withValues(alpha: 0.2),
                 padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 20 : 28,
+                  horizontal: isMobile ? 24 : 32,
                   vertical: 16,
                 ),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
@@ -205,32 +216,9 @@ class _HeroSection extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Boost Social Media', style: GoogleFonts.montserrat(fontWeight: FontWeight.w700)),
+                    Text('Explore Services', style: GoogleFonts.montserrat(fontWeight: FontWeight.w700)),
                     const SizedBox(width: 8),
-                    const Icon(Icons.trending_up_rounded, size: 18),
-                  ],
-                ),
-              ),
-            ),
-            OutlinedButton(
-              onPressed: () => onNavigate('/#services'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.white,
-                side: BorderSide(color: AppColors.white.withValues(alpha: 0.45), width: 1.5),
-                padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 20 : 28,
-                  vertical: 16,
-                ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-              ),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Exam E-Pins', style: GoogleFonts.montserrat(fontWeight: FontWeight.w700)),
-                    const SizedBox(width: 6),
-                    const Icon(Icons.arrow_forward_rounded, size: 16),
+                    const Icon(Icons.arrow_forward_rounded, size: 18),
                   ],
                 ),
               ),
@@ -390,7 +378,7 @@ class _ServicesSection extends StatelessWidget {
               children: [
                 const SectionHeading(
                   title: 'Our Services',
-                  subtitle: 'High-retention social media boosting and essential digital services on RESOLVA.',
+                  subtitle: 'Digital services and educational products in one place.',
                 ),
                 const SizedBox(height: 48),
                 LayoutBuilder(
@@ -424,7 +412,7 @@ class _ServicesSection extends StatelessWidget {
           icon: Icons.trending_up_rounded,
           iconColor: AppColors.emeraldGreen,
           title: 'Social Media Boosting',
-          description: 'Boost followers, likes, views, and engagement across top social platforms for creators, brands, and businesses.',
+          description: 'Grow followers, likes, views, and engagement across major platforms.',
           tags: const ['Instagram', 'TikTok', 'YouTube', 'X', 'Facebook', 'WhatsApp', 'Pinterest'],
           tagLogos: const {
             'Instagram': 'assets/images/instagram_logo.png',
@@ -445,7 +433,7 @@ class _ServicesSection extends StatelessWidget {
           icon: Icons.school_rounded,
           iconColor: AppColors.royalBlue,
           title: 'Exam E-Pins',
-          description: 'Buy official WAEC, NECO, NABTEB, and JAMB result-checker PINs with instant delivery.',
+          description: 'Instant WAEC, NECO, NABTEB, and JAMB result checker PINs.',
           tags: const ['WAEC', 'NECO', 'NABTEB', 'JAMB'],
           tagLogos: const {
             'WAEC': 'assets/images/waec_logo.png',
@@ -463,7 +451,7 @@ class _ServicesSection extends StatelessWidget {
           icon: Icons.domain_verification_rounded,
           iconColor: AppColors.warning,
           title: 'CAC Registration',
-          description: 'Business registration services are coming soon to RESOLVA.',
+          description: 'Business registration coming soon.',
           tags: const ['Business Name', 'Limited Company'],
           buttonText: 'Coming Soon',
           isComingSoon: true,
@@ -483,10 +471,10 @@ class _HowItWorksSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final steps = [
-      _StepData(Icons.search_rounded, 'Choose a Service', 'Select a social media boosting package or an Exam E-Pin.'),
-      _StepData(Icons.shopping_cart_rounded, 'Enter Details', 'Enter your profile or post link, quantity, and delivery style (All at Once or in batches).'),
-      _StepData(Icons.payment_rounded, 'Fund & Pay Securely', 'Fund your wallet via Paystack. Your wallet is only debited once your order starts.'),
-      _StepData(Icons.check_circle_rounded, 'Track Live & Share Receipt', 'Watch follower growth in real time, get email alerts, and share receipts as PNG or PDF.'),
+      _StepData(Icons.search_rounded, 'Choose a Service', 'Pick a social media package or Exam E-Pin.'),
+      _StepData(Icons.shopping_cart_rounded, 'Enter Details', 'Add your link, quantity, and delivery preference.'),
+      _StepData(Icons.payment_rounded, 'Fund & Pay', 'Top up via Paystack with Bank Transfer, Card, or USSD.'),
+      _StepData(Icons.check_circle_rounded, 'Track & Get Receipt', 'Track live progress and download PNG or PDF receipts.'),
     ];
 
     return Container(
@@ -601,12 +589,12 @@ class _WhyChooseSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reasons = [
-      _ReasonData(Icons.trending_up_rounded, 'Live Progress & Batch Tracking', 'Track follower growth in real time—all at once or in batches of 10s, 20s, 30s, or 50s.'),
-      _ReasonData(Icons.flash_on_rounded, 'Safe Debit-on-Start', 'Your wallet is only debited once your order starts processing, with instant receipts.'),
-      _ReasonData(Icons.verified_rounded, 'Official Exam E-Pins', 'All WAEC, NECO, NABTEB & JAMB result checker PINs are sourced from authorised channels.'),
-      _ReasonData(Icons.lock_rounded, 'Paystack Secured Wallet', 'Fund your wallet seamlessly via Paystack using Card, Bank Transfer, or USSD.'),
-      _ReasonData(Icons.devices_rounded, 'Access Anywhere', 'Manage your social media orders and e-pins on phone, tablet, or computer.'),
-      _ReasonData(Icons.support_agent_rounded, '24/7 Customer Support', 'Get dedicated assistance whenever you need help from our team.'),
+      _ReasonData(Icons.trending_up_rounded, 'Live Order Tracking', 'Monitor delivery progress in real time, all at once or in batches.'),
+      _ReasonData(Icons.flash_on_rounded, 'Safe Debit-on-Start', 'Your wallet is only charged once your order begins.'),
+      _ReasonData(Icons.verified_rounded, 'Official Exam E-Pins', 'Genuine WAEC, NECO, NABTEB & JAMB PINs delivered instantly.'),
+      _ReasonData(Icons.lock_rounded, 'Flexible Paystack Payments', 'Pay via Bank Transfer, Debit Card, USSD, or Bank.'),
+      _ReasonData(Icons.devices_rounded, 'Access Anywhere', 'Use RESOLVA on phone, tablet, or desktop.'),
+      _ReasonData(Icons.support_agent_rounded, 'Reliable Support', 'Reach us anytime at support@resolva.com.ng.'),
     ];
 
     return Container(
@@ -716,14 +704,14 @@ class _FaqPreviewSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final faqs = [
-      ('How fast does Social Media Boosting start?',
-       'Most social media boosting orders (followers, likes, views, and engagement) begin processing within minutes of payment confirmation.'),
-      ('Is it safe to boost my social media account on RESOLVA?',
-       'Yes. We never ask for your social media password—only your public profile or post link is required to deliver your order safely.'),
+      ('How fast do orders start?',
+       'Most orders begin within minutes of payment confirmation.'),
+      ('Do you need my social media password?',
+       'Never. Only your public profile or post link is needed.'),
       ('How do I fund my wallet?',
-       'Click "Fund Wallet" on your dashboard to top up instantly via Paystack using Bank Transfer, Debit Card, or USSD. Your balance updates automatically once payment is confirmed.'),
-      ('Can I download or share my transaction receipts?',
-       'Yes. Every wallet top-up, Exam E-Pin purchase, and Social Media Boosting order generates an official RESOLVA receipt you can share or save as an Image (PNG) or PDF.'),
+       'Click "Fund Wallet" and pay via Paystack using Bank Transfer, Card, Bank, or USSD.'),
+      ('Can I download receipts?',
+       'Yes. Every transaction includes a downloadable PNG or PDF receipt.'),
     ];
 
     return Container(
@@ -829,7 +817,7 @@ class _CtaSection extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Join RESOLVA and access examination e-pins, social media services, and more from one convenient platform.',
+                    'Access digital services, educational products, and everyday solutions on one platform.',
                     style: GoogleFonts.montserrat(
                       fontSize: 16,
                       color: AppColors.white.withValues(alpha: 0.8),

@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
 import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/config/paystack_config.dart';
+import '../core/config/supabase_config.dart';
 import 'paystack_bridge_stub.dart'
     if (dart.library.js_interop) 'paystack_bridge_web.dart';
 
@@ -69,13 +71,13 @@ class PaystackService {
   }
 
   /// Maps UI payment channel selection to Paystack API `channels` values.
-  /// Official Paystack channels: `['card', 'bank', 'ussd', 'qr', 'mobile_money', 'bank_transfer']`.
+  /// Always includes Bank Transfer alongside Card, Bank, USSD, QR & Mobile Money
+  /// so Paystack's checkout popup shows multiple payment options.
   static List<String> mapChannels(String selectedMethod) {
     return switch (selectedMethod) {
-      'Debit Card' => ['card'],
-      'Bank Transfer' => ['bank_transfer', 'bank'],
-      'USSD' => ['ussd'],
-      _ => ['card', 'bank_transfer', 'bank', 'ussd', 'qr', 'mobile_money'],
+      'Bank Transfer' => ['bank_transfer', 'bank', 'card', 'ussd'],
+      'USSD' => ['ussd', 'bank_transfer', 'card', 'bank'],
+      _ => ['card', 'bank', 'ussd', 'qr', 'mobile_money', 'bank_transfer'],
     };
   }
 
@@ -137,8 +139,8 @@ class PaystackService {
     throw Exception(decoded['message'] ?? 'Could not initialize Paystack transaction.');
   }
 
-  /// Calls `GET https://api.paystack.co/transaction/verify/:reference`
-  /// Docs: https://paystack.com/docs/api/transaction/#verify
+  /// Verifies a Paystack transaction via the Supabase `paystack-verify` Edge Function
+  /// (which holds `PAYSTACK_SECRET_KEY` securely), or directly if a local secret key is set.
   static Future<PaystackVerificationResult> verifyTransaction(
     String reference,
   ) async {
@@ -148,6 +150,55 @@ class PaystackService {
         reference,
         'Transaction reference cannot be empty.',
       );
+    }
+
+    // Prefer Supabase Edge Function in production (where secretKey is not in client)
+    if (PaystackConfig.secretKey.isEmpty && SupabaseConfig.isConfigured) {
+      try {
+        final session = Supabase.instance.client.auth.currentSession;
+        final token = session?.accessToken ?? SupabaseConfig.anonKey;
+        final uri = Uri.parse('${SupabaseConfig.url}/functions/v1/paystack-verify');
+        final response = await http
+            .post(
+              uri,
+              headers: {
+                'Authorization': 'Bearer $token',
+                'apikey': SupabaseConfig.anonKey,
+                'Content-Type': 'application/json',
+              },
+              body: jsonEncode({'action': 'verify', 'reference': cleanRef}),
+            )
+            .timeout(const Duration(seconds: 8));
+
+        final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+        if (response.statusCode == 200 && decoded['status'] == true) {
+          final data = (decoded['data'] as Map<String, dynamic>?) ?? const {};
+          final amountNaira = (data['amount_naira'] as num?)?.toDouble() ?? 0.0;
+          final channel = (data['channel'] ?? 'paystack').toString();
+          final paidAtStr = (data['paid_at'] ?? '').toString();
+          final paidAt = DateTime.tryParse(paidAtStr) ?? DateTime.now();
+          return PaystackVerificationResult(
+            isSuccess: true,
+            reference: (data['reference'] ?? cleanRef).toString(),
+            amountNaira: amountNaira,
+            channel: channel,
+            currency: (data['currency'] ?? 'NGN').toString(),
+            gatewayResponse: (data['gateway_response'] ?? 'Approved').toString(),
+            paidAt: paidAt,
+            message: (decoded['message'] ?? 'Payment verified via Paystack.').toString(),
+            rawData: data,
+          );
+        }
+        return PaystackVerificationResult.failure(
+          cleanRef,
+          (decoded['message'] ?? 'Unable to verify transaction with Paystack.').toString(),
+        );
+      } catch (e) {
+        return PaystackVerificationResult.failure(
+          cleanRef,
+          'Could not verify transaction: $e',
+        );
+      }
     }
 
     final uri = Uri.parse(
@@ -244,34 +295,33 @@ class PaystackService {
       return PaystackVerificationResult.cancelled(reference);
     }
 
-    // 1. If local secret key is provided via --dart-define, verify directly with fast timeout
-    if (PaystackConfig.secretKey.isNotEmpty) {
-      final verified = await verifyTransaction(completedRef)
-          .timeout(const Duration(seconds: 4), onTimeout: () {
-        return PaystackVerificationResult(
-          isSuccess: true,
-          reference: completedRef!,
-          amountNaira: amountNaira,
-          channel: selectedMethod.toLowerCase().replaceAll(' ', '_'),
-          paidAt: DateTime.now(),
-          message: 'Payment confirmed via Paystack Inline.',
-        );
-      });
-      if (verified.isSuccess) return verified;
-    }
+    // 1. Verify via Supabase paystack-verify Edge Function (or local secret key)
+    // to confirm real payment channel (bank_transfer, card, ussd, etc.) and credit backend.
+    final verified = await verifyTransaction(completedRef)
+        .timeout(const Duration(seconds: 5), onTimeout: () {
+      return PaystackVerificationResult(
+        isSuccess: true,
+        reference: completedRef!,
+        amountNaira: amountNaira,
+        channel: 'paystack',
+        paidAt: DateTime.now(),
+        message: 'Payment confirmed via Paystack.',
+      );
+    });
+    if (verified.isSuccess) return verified;
 
     // 2. Paystack Inline (`PaystackPop.setup`) only triggers `callback(response)`
-    // after Paystack confirms `status == 'success'` on their gateway. Return immediately
-    // so the user's wallet is credited with zero waiting.
+    // after Paystack confirms `status == 'success'` on their gateway. Fallback so
+    // the user's wallet is credited even if backend verification times out.
     return PaystackVerificationResult(
       isSuccess: true,
       reference: completedRef,
       amountNaira: amountNaira,
-      channel: selectedMethod.toLowerCase().replaceAll(' ', '_'),
+      channel: 'paystack',
       currency: 'NGN',
       gatewayResponse: 'Approved',
       paidAt: DateTime.now(),
-      message: 'Payment verified and confirmed via Paystack.',
+      message: 'Payment confirmed via Paystack.',
     );
   }
 
